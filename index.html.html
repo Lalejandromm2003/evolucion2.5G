@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evolución 2.5G - Presentación Interactiva</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-dark: #0f172a;    /* Azul medianoche */
+            --primary-light: #1e293b;
+            --accent-color: #0ea5e9;    /* Azul eléctrico */
+            --accent-hover: #0284c7;
+            --error-color: #ef4444;     /* Rojo vibrante */
+            --bg-gradient: linear-gradient(135deg, #f0f9ff 0%, #cffafe 100%);
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --text-main: #334155;
+            --text-muted: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* Contenedor principal con Glassmorphism */
+        .presentation-container {
+            width: 95%;
+            max-width: 1100px;
+            height: 85vh;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.1);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .slide {
+            display: none;
+            padding: 50px 60px;
+            flex: 1;
+            animation: slideUpFade 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            overflow-y: auto;
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        @keyframes slideUpFade {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Tipografía */
+        h1, h2 {
+            color: var(--primary-dark);
+            font-weight: 700;
+            margin-top: 0;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        h1::after, h2::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -8px;
+            width: 60px;
+            height: 4px;
+            background: var(--accent-color);
+            border-radius: 2px;
+        }
+
+        p, li { 
+            font-size: 1.05rem;
+            line-height: 1.7; 
+            color: var(--text-main);
+            margin-bottom: 12px;
+        }
+
+        strong { color: var(--primary-dark); }
+
+        /* Controles y Barra de Progreso */
+        .controls-container {
+            background: white;
+            border-top: 1px solid #e2e8f0;
+            padding: 20px 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            flex-shrink: 0;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--accent-color);
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        button {
+            padding: 12px 24px;
+            border: none;
+            background-color: var(--primary-dark);
+            color: white;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(15, 23, 42, 0.1);
+        }
+
+        button:hover:not(:disabled) { 
+            background-color: var(--accent-color); 
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(14, 165, 233, 0.2);
+        }
+
+        button:disabled { 
+            background-color: #cbd5e1; 
+            cursor: not-allowed; 
+            box-shadow: none;
+            transform: none;
+        }
+
+        /* Botones de selección (Slide 3) */
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary-dark);
+            border: 2px solid var(--primary-dark);
+            box-shadow: none;
+        }
+        .btn-outline:hover:not(:disabled) {
+            background-color: var(--primary-dark);
+            color: white;
+        }
+        
+        /* Tablas Modernas */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-top: 20px;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        
+        th, td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        
+        th { 
+            background-color: var(--primary-light); 
+            color: white; 
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background-color: #f8fafc; }
+        
+        /* Cajas Interactivas */
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .interactive-box {
+            border: 2px dashed var(--accent-color);
+            padding: 20px;
+            margin-top: 15px;
+            border-radius: 12px;
+            background: #f0f9ff;
+            cursor: pointer;
+            text-align: center;
+            font-weight: 600;
+            color: var(--accent-hover);
+            transition: all 0.3s ease;
+        }
+
+        .interactive-box:hover {
+            background: #e0f2fe;
+            transform: scale(1.02);
+        }
+
+        .hidden-content {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: white;
+            border-left: 4px solid var(--accent-color);
+            border-radius: 0 8px 8px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            font-weight: normal;
+            text-align: left;
+            color: var(--text-main);
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Estilos del Simulador (Slide 4) */
+        #simControls {
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            padding: 20px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            border: 1px solid #e2e8f0;
+        }
+        
+        select, input[type="range"] {
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+        }
+
+        input[type="range"] {
+            accent-color: var(--accent-color);
+            cursor: pointer;
+        }
+
+        #constellationCanvas {
+            border: 1px solid #e2e8f0;
+            background: #f8fafc;
+            border-radius: 50%; /* Hace que el área del canvas parezca un radar */
+            display: block;
+            margin: 10px auto;
+            box-shadow: inset 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        #analysisArea {
+            margin-top: 20px;
+            padding: 20px;
+            background: #f8fafc;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            text-align: center;
+        }
+
+        #analysisText { 
+            font-weight: 600; 
+            margin-bottom: 15px; 
+            min-height: 50px;
+        }
+
+        #errorRateContainer {
+            width: 100%; 
+            height: 24px; 
+            background-color: #e2e8f0;
+            border-radius: 12px; 
+            overflow: hidden; 
+            position: relative;
+        }
+
+        #errorRateBar {
+            height: 100%; 
+            background-color: var(--accent-color); 
+            width: 0%;
+            transition: width 0.3s, background-color 0.3s;
+        }
+
+        #errorRateLabel {
+            position: absolute; 
+            top: 0; 
+            left: 0; 
+            width: 100%;
+            text-align: center; 
+            line-height: 24px; 
+            color: #fff;
+            font-weight: 700; 
+            font-size: 12px;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+        }
+
+        /* Lista especial Slide 3 */
+        .feature-list {
+            background: white; 
+            padding: 25px; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            border: 1px solid #e2e8f0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="presentation-container">
+    
+    <div class="slide active" id="slide-1">
+        <h1>1. Tecnología y Arquitectura</h1>
+        <p style="color: var(--text-muted); font-weight: 600;">Evolución y Estándares (IS-95A/B/C, IS-856, EDGE)</p>
+        <p>La generación 2.5G marcó la transición crítica hacia las redes de datos modernas. Estas fueron sus innovaciones base:</p>
+        
+        <ul class="feature-list" style="margin-top: 15px; margin-bottom: 20px;">
+            <li><strong>Digitalización Consolidada:</strong> Operaba sobre plataformas 100% digitales, permitiendo compresión avanzada y cifrado de datos.</li>
+            <li><strong>Técnicas de Multiplexación:</strong>
+                <ul style="margin-top: 10px;">
+                    <li><em>TDMA (GPRS/EDGE):</em> Divide la frecuencia celular en "slots" de tiempo.</li>
+                    <li><em>CDMA (Familia IS-95):</em> Usa espectro ensanchado donde todos los usuarios comparten la misma frecuencia, separados por códigos ortogonales.</li>
+                </ul>
+            </li>
+        </ul>
+
+        <div class="interactive-box" onclick="toggleContent('conmutacion-info')">
+            ¿Circuitos o Paquetes? (Haz clic para revelar la magia de 2.5G)
+            <div id="conmutacion-info" class="hidden-content">
+                <strong>La Conmutación de Paquetes:</strong> En circuitos (voz), el canal se bloquea 100% para ti aunque estés en silencio. La 2.5G introdujo la red de superposición por paquetes (nodos <strong>SGSN/GGSN</strong>), cortando la información IP en "pedazos". Esto creó el concepto <em>"Always-On"</em>: solo ocupas recursos de red en el milisegundo exacto en que transmites un bit.
+            </div>
+        </div>
+    </div>
+
+    <div class="slide" id="slide-2">
+        <h2>2. Estándares Asignados: Análisis Técnico</h2>
+        <p>Evolución técnica paralela entre CDMA (América/Asia) y la familia GSM (Europa/Global).</p>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Estándar</th>
+                    <th>Región Principal</th>
+                    <th>Banda de Frecuencia</th>
+                    <th>Diferenciador Técnico Clave</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>IS-95A</strong> (cdmaOne)</td>
+                    <td>EE.UU., Corea</td>
+                    <td>800 / 1900 MHz</td>
+                    <td>Primer sistema CDMA comercial. Introdujo el <em>Soft Handoff</em>.</td>
+                </tr>
+                <tr>
+                    <td><strong>IS-95B</strong> (cdmaOne)</td>
+                    <td>EE.UU., Latam</td>
+                    <td>800 / 1900 MHz</td>
+                    <td><em>Code Aggregation:</em> Agrupa hasta 8 canales para subir datos a 115 kbps.</td>
+                </tr>
+                <tr>
+                    <td><strong>IS-95C</strong> (1xRTT)</td>
+                    <td>Global (CDMA)</td>
+                    <td>450/800/1900 MHz</td>
+                    <td>Duplicó la capacidad de voz en el mismo canal de 1.25 MHz.</td>
+                </tr>
+                <tr>
+                    <td><strong>IS-856</strong> (EV-DO)</td>
+                    <td>EE.UU., Japón</td>
+                    <td>450/800/1900 MHz</td>
+                    <td><em>Data Optimized:</em> Portadora exclusiva para datos. Modulación adaptativa.</td>
+                </tr>
+                <tr>
+                    <td><strong>EDGE</strong> (GSM)</td>
+                    <td>Europa, Global</td>
+                    <td>900/1800/1900 MHz</td>
+                    <td>Cambio a modulación <strong>8-PSK</strong>, triplicando velocidad sin cambiar el ancho de banda.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="slide" id="slide-3">
+        <h2>3. Servicios y Capacidades Introducidos</h2>
+        <p>La "infancia" del internet móvil que transformó el celular en una terminal de datos.</p>
+        
+        <div class="grid-container">
+            <div class="feature-list">
+                <h3 style="margin-top:0; color: var(--primary-dark);">Nuevos Servicios</h3>
+                <ul style="padding-left: 20px;">
+                    <li><strong>Evolución SMS a MMS:</strong> Envío de imágenes comprimidas y audios.</li>
+                    <li><strong>Internet Básico (WAP):</strong> Adaptación de webs a texto ligero para pantallas monocromáticas.</li>
+                    <li><strong>Push Email:</strong> Sincronización corporativa en tiempo real.</li>
+                    <li><strong>Push-to-Talk:</strong> Radio troncalizado sobre red celular.</li>
+                </ul>
+            </div>
+            <div class="feature-list">
+                <h3 style="margin-top:0; color: var(--primary-dark);">Velocidades Capa Física</h3>
+                <p style="font-size: 0.9rem; color: var(--text-muted);">Dependientes del ruido y distancia:</p>
+                <ul style="padding-left: 20px;">
+                    <li><strong>IS-95B:</strong> Teórica 115 kbps / Real ~64 kbps</li>
+                    <li><strong>1xRTT:</strong> Teórica 307 kbps / Real ~144 kbps</li>
+                    <li><strong>EDGE:</strong> Teórica 384 kbps / Real ~150-200 kbps</li>
+                    <li><strong>EV-DO:</strong> Teórica 2.4 Mbps / Real ~600 kbps</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 20px;">
+            <button class="btn-outline" onclick="toggleContent('protocol-stack')">Ver Pila de Protocolos</button>
+            <div id="protocol-stack" class="hidden-content" style="margin-top: 15px;">
+                Para lograr estas velocidades, 2.5G introdujo protocolos como <strong>SNDCP</strong> (Sub-Network Dependent Convergence Protocol) para comprimir cabeceras IP, y <strong>LLC</strong> (Logical Link Control) para asegurar la entrega de datos sobre la interfaz de radio inestable.
+            </div>
+        </div>
+    </div>
+
+    <div class="slide" id="slide-4">
+        <h2>4. Laboratorio Capa Física: Interferencia</h2>
+        <p style="font-size: 0.95rem;">Demostración: ¿Por qué EDGE es más rápido pero más inestable que GPRS? Ajusta el ruido (AWGN).</p>
+        
+        <div class="grid-container" style="margin-top: 0;">
+            <div id="simControls">
+                <label style="font-weight: 600; font-size: 14px;">1. Modulación (Tecnología):</label>
+                <select id="modulationSelect" onchange="updateModulation()">
+                    <option value="GMSK">GPRS (GMSK) - 1 bit/símbolo (Robusto)</option>
+                    <option value="8PSK">EDGE (8-PSK) - 3 bits/símbolo (Sensible)</option>
+                </select>
+                
+                <label style="font-weight: 600; font-size: 14px; margin-top: 10px;">2. Ruido en el Canal (AWGN): <span id="noiseValue" style="color: var(--accent-color);">0%</span></label>
+                <input type="range" id="noiseSlider" min="0" max="100" value="0" oninput="updateNoise()">
+                
+                <div id="analysisArea">
+                    <p id="analysisText">Selecciona modulación y ajusta el ruido.</p>
+                    <div id="errorRateContainer">
+                        <div id="errorRateBar"></div>
+                        <div id="errorRateLabel">Tasa de Error de Bit (BER)</div>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <canvas id="constellationCanvas" width="320" height="320"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide" id="slide-5">
+        <h2>5. Impacto y Hardware Histórico</h2>
+        
+        <div class="grid-container">
+            <div class="feature-list">
+                <h3 style="margin-top:0; color: var(--primary-dark);">Transformación Social</h3>
+                <ul style="padding-left: 20px;">
+                    <li><strong>Oficina Móvil:</strong> Logística y ventas vía VPNs.</li>
+                    <li><strong>Economía de Datos:</strong> Venta de ringtones y juegos J2ME.</li>
+                    <li><strong>Telemetría (M2M):</strong> Primeros rastreos de flotas usando GPRS + GPS.</li>
+                </ul>
+            </div>
+            
+            <div class="feature-list" style="text-align: center; display: flex; flex-direction: column; justify-content: center;">
+                <h3 style="margin-top:0; color: var(--primary-dark);">Terminales Icónicos</h3>
+                <p>Equipos que definieron la generación.</p>
+                <button class="btn-outline" style="margin-top: 10px;" onclick="toggleContent('hardware-info')">Ver Dispositivos</button>
+            </div>
+        </div>
+        
+        <div id="hardware-info" class="hidden-content">
+            <div style="display: flex; justify-content: space-around; text-align: center; margin-top: 10px;">
+                <div style="display: flex; flex-direction: column; align-items: center;">
+    <img src="./imagenes/blackberry.jpg" alt="BlackBerry 5810" style="height: 120px; object-fit: contain; margin-bottom: 10px; border-radius: 8px; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));">
+    <strong>BlackBerry 5810</strong><br>
+    <span style="font-size: 12px; color: var(--text-muted);">Email corporativo push.</span>
+</div>
+                <div style="display: flex; flex-direction: column; align-items: center;">
+    <img src="./imagenes/nokia.jpg" alt="Nokia 6310i" style="height: 120px; object-fit: contain; margin-bottom: 10px; border-radius: 8px; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));">
+    <strong>Nokia 6310i</strong><br>
+    <span style="font-size: 12px; color: var(--text-muted);">El rey del GPRS y Bluetooth.</span>
+</div>
+               <div style="display: flex; flex-direction: column; align-items: center;">
+    <img src="./imagenes/palm.jpg" alt="Palm Treo 650" style="height: 120px; object-fit: contain; margin-bottom: 10px; border-radius: 8px; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));">
+    <strong>Palm Treo 650</strong><br>
+    <span style="font-size: 12px; color: var(--text-muted);">PDA + CDMA/EDGE.</span>
+</div>
+            </div>
+        </div>
+    </div>
+
+<div class="slide" id="slide-6">
+        <h2>6. Video complementario </h2>
+        <p>Para complementar y consolidar los conceptos técnicos vistos, analizaremos el siguiente material audiovisual.</p>
+        
+        <div class="feature-list" style="text-align: center; background: #f8fafc; border: 2px solid var(--accent-color);">
+            <h3 style="color: var(--primary-dark); margin-top: 0;">Instrucción de visualización</h3>
+            
+            <p style="font-size: 1.15rem; font-weight: 700; color: var(--error-color); margin-bottom: 5px;">
+                ⚠️ Atención: Nos vamos a enfocar desde el minuto 6:00 al 8:09.
+            </p>
+            <p style="font-size: 0.95rem; color: var(--text-main); margin-top: 0;">
+                En este segmento se detalla la transición de 2G a 2.5G y la revolución de la Conmutación de Paquetes.
+            </p>
+            
+            <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-top: 20px; border: 1px solid #e2e8f0;">
+                <iframe style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;" 
+                        src="https://www.youtube.com/embed/II53pJVgTjo?start=360&end=489" 
+                        title="YouTube video player" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+    </div>
+
+    <div class="controls-container">
+        <div class="progress-bar-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <div class="controls">
+            <button id="prevBtn" onclick="changeSlide(-1)" disabled>← Anterior</button>
+            <span id="slideCounter" style="font-weight: 600; color: var(--text-muted);">Sección 1 de 5</span>
+            <button id="nextBtn" onclick="changeSlide(1)">Siguiente →</button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // Variables de navegación generales
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const counter = document.getElementById('slideCounter');
+    const progressBar = document.getElementById('progressBar');
+
+    // Inicializar barra de progreso
+    updateProgress();
+
+    function updateProgress() {
+        const progressPercentage = (currentSlide / (slides.length - 1)) * 100;
+        progressBar.style.width = progressPercentage + '%';
+    }
+
+    // Variables específicas del simulador (Slide 4)
+    let canvas, ctx, currentModulation = "GMSK", currentNoise = 0;
+    let animationId;
+    const gmskPoints = [{i: 1, q: 0}, {i: -1, q: 0}]; 
+    const eightPskPoints = []; 
+    for (let k = 0; k < 8; k++) {
+        eightPskPoints.push({
+            i: Math.cos(k * Math.PI / 4),
+            q: Math.sin(k * Math.PI / 4)
+        });
+    }
+
+    function changeSlide(direction) {
+        slides[currentSlide].classList.remove('active');
+        currentSlide += direction;
+        slides[currentSlide].classList.add('active');
+        
+        prevBtn.disabled = currentSlide === 0;
+        if(currentSlide === slides.length - 1) {
+            nextBtn.innerText = "Finalizar";
+            nextBtn.disabled = true; // Opcional: Deshabilita o cambia comportamiento
+        } else {
+            nextBtn.innerText = "Siguiente →";
+            nextBtn.disabled = false;
+        }
+
+        counter.innerText = `Sección ${currentSlide + 1} de ${slides.length}`;
+        updateProgress();
+        
+        const hiddenContents = document.querySelectorAll('.hidden-content');
+        hiddenContents.forEach(content => content.style.display = 'none');
+
+        // Manejar el simulador solo cuando estamos en esa vista para ahorrar recursos
+        if (currentSlide === 3) { 
+            initSimulator(); 
+        } else {
+            cancelAnimationFrame(animationId);
+        }
+    }
+
+    function toggleContent(id) {
+        const element = document.getElementById(id);
+        element.style.display = (element.style.display === 'block') ? 'none' : 'block';
+    }
+
+    // --- Funciones del Simulador (Slide 4) ---
+    function initSimulator() {
+        canvas = document.getElementById('constellationCanvas');
+        ctx = canvas.getContext('2d');
+        if (!canvas || !ctx) return;
+        updateModulation(); 
+        updateNoise();      
+    }
+
+    function drawAxesAndCircle() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const w = canvas.width, h = canvas.height, cx = w / 2, cy = h / 2, radius = 110;
+
+        ctx.beginPath();
+        ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1;
+        ctx.moveTo(0, cy); ctx.lineTo(w, cy); 
+        ctx.moveTo(cx, 0); ctx.lineTo(cx, h); 
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius, 0, 2 * Math.PI);
+        ctx.strokeStyle = '#e2e8f0'; ctx.stroke();
+
+        ctx.beginPath();
+        ctx.setLineDash([4, 4]); 
+        if (currentModulation === "GMSK") {
+            ctx.moveTo(cx, 0); ctx.lineTo(cx, h); 
+        } else { 
+            for (let k = 0; k < 4; k++) {
+                const angle = k * Math.PI / 4 + Math.PI/8; 
+                const lx1 = cx + radius * 1.5 * Math.cos(angle);
+                const ly1 = cy - radius * 1.5 * Math.sin(angle); 
+                const lx2 = cx + radius * 1.5 * Math.cos(angle + Math.PI);
+                const ly2 = cy - radius * 1.5 * Math.sin(angle + Math.PI);
+                ctx.moveTo(lx1, ly1); ctx.lineTo(lx2, ly2);
+            }
+        }
+        ctx.strokeStyle = 'rgba(239, 68, 68, 0.4)'; ctx.stroke(); // Rojo tenue para límites
+        ctx.setLineDash([]); 
+    }
+
+    function drawIdealPoints() {
+        const cx = canvas.width / 2, cy = canvas.height / 2, radius = 110;
+        const points = (currentModulation === "GMSK") ? gmskPoints : eightPskPoints;
+
+        points.forEach(p => {
+            ctx.beginPath();
+            ctx.arc(cx + p.i * radius, cy - p.q * radius, 7, 0, 2 * Math.PI);
+            ctx.fillStyle = (currentModulation === "GMSK") ? '#0f172a' : '#0ea5e9'; 
+            ctx.fill();
+            // Resplandor
+            ctx.beginPath();
+            ctx.arc(cx + p.i * radius, cy - p.q * radius, 12, 0, 2 * Math.PI);
+            ctx.fillStyle = (currentModulation === "GMSK") ? 'rgba(15, 23, 42, 0.2)' : 'rgba(14, 165, 233, 0.2)'; 
+            ctx.fill();
+        });
+    }
+
+    function updateSimulation() {
+        if (!canvas || !ctx) return;
+        const cx = canvas.width / 2, cy = canvas.height / 2, radius = 110, noiseScaling = 18;
+        drawAxesAndCircle(); 
+
+        const idealPoints = (currentModulation === "GMSK") ? gmskPoints : eightPskPoints;
+        const simulatedPoints = [];
+        const numScatteredPoints = (currentModulation === "GMSK") ? 80 : 150; 
+
+        // Añadir movimiento continuo y suave (animación) en vez de estático
+        for (let j = 0; j < numScatteredPoints; j++) {
+            const basePoint = idealPoints[Math.floor(Math.random() * idealPoints.length)];
+            const noiseI = (Math.random() + Math.random() + Math.random() + Math.random() - 2) / 2 * currentNoise / noiseScaling;
+            const noiseQ = (Math.random() + Math.random() + Math.random() + Math.random() - 2) / 2 * currentNoise / noiseScaling;
+            simulatedPoints.push({ i: basePoint.i + noiseI, q: basePoint.q + noiseQ });
+        }
+
+        simulatedPoints.forEach(p => {
+            ctx.beginPath();
+            ctx.arc(cx + p.i * radius, cy - p.q * radius, 2.5, 0, 2 * Math.PI);
+            ctx.fillStyle = 'rgba(100, 116, 139, 0.5)'; 
+            ctx.fill();
+        });
+
+        drawIdealPoints(); 
+
+        const analysis = document.getElementById('analysisText');
+        const errorBar = document.getElementById('errorRateBar');
+        const errorLabel = document.getElementById('errorRateLabel');
+        let errorRate = 0;
+
+        if (currentNoise === 0) {
+            analysis.innerText = (currentModulation === "GMSK") ? "GPRS Ideal: Señal limpia (1 bit/símb)" : "EDGE Ideal: Transmisión rápida (3 bits/símb)";
+            analysis.style.color = 'var(--text-main)';
+        } else {
+            if (currentModulation === "GMSK") {
+                errorRate = (currentNoise < 85) ? 0 : (currentNoise - 85) * 1.5; 
+                if (errorRate === 0) {
+                    analysis.innerText = `Ruido tolerado. GPRS mantiene conexión estable.`;
+                    analysis.style.color = 'var(--text-main)';
+                } else {
+                    analysis.innerText = `Ruido extremo. Pérdida inminente de paquetes.`;
+                    analysis.style.color = 'var(--error-color)'; 
+                }
+            } else { 
+                errorRate = (currentNoise < 25) ? 0 : Math.pow(currentNoise - 25, 1.4) / 5; 
+                if (errorRate === 0) {
+                    analysis.innerText = `EDGE operando bien bajo ruido ligero.`;
+                    analysis.style.color = 'var(--text-main)';
+                } else {
+                    analysis.innerText = `¡Colisión! Los símbolos se cruzan. La red bajará a GPRS.`;
+                    analysis.style.color = 'var(--error-color)'; 
+                }
+            }
+        }
+        
+        errorRate = Math.min(100, Math.max(0, errorRate));
+        errorBar.style.width = errorRate + '%';
+        
+        if(errorRate > 0) {
+            errorBar.style.backgroundColor = 'var(--error-color)';
+            errorLabel.innerText = `ERROR (BER: ${errorRate.toFixed(1)}%)`;
+        } else {
+            errorBar.style.backgroundColor = 'var(--accent-color)';
+            errorLabel.innerText = "SEÑAL ESTABLE";
+        }
+
+        // Llamar a la animación recurrentemente para simular ruido real
+        animationId = requestAnimationFrame(updateSimulation);
+    }
+
+    function updateModulation() {
+        currentModulation = document.getElementById('modulationSelect').value;
+        cancelAnimationFrame(animationId);
+        updateSimulation(); 
+    }
+
+    function updateNoise() {
+        currentNoise = parseInt(document.getElementById('noiseSlider').value);
+        document.getElementById('noiseValue').innerText = currentNoise + "%";
+    }
+</script>
+
+</body>
+</html>
